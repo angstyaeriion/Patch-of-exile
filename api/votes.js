@@ -14,6 +14,6 @@ module.exports=async(req,res)=>{
  const {id,reaction}=req.body||{};if(!ids.has(id)||![null,'Happy','Sad','Thoughtful'].includes(reaction))return res.status(400).end();
  fn='atlas_cast';args={...args,p_patch:id,p_reaction:reaction};}
  const r=await fetch(`${url}/rest/v1/rpc/${fn}`,{method:'POST',headers:{apikey:key,Authorization:`Bearer ${key}`,'Content-Type':'application/json'},body:JSON.stringify(args)});
- if(!r.ok)return res.status(503).json({error:'Database request failed'});return res.status(200).json(await r.json());
+ if(!r.ok)return res.status(503).json({error:'Database request failed'});const snapshot=await r.json();return res.status(200).json({totals:snapshot.totals,mine:snapshot.mine});
  }catch(e){return res.status(503).json({error:'Database unavailable'})}
 };
