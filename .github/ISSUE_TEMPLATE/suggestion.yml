@@ -1,0 +1,17 @@
+name: Feature suggestion
+description: Suggest an atlas improvement
+title: '[Suggestion]: '
+body:
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: What would you change?
+      description: Do not include credentials or personal information.
+    validations:
+      required: true
+  - type: textarea
+    id: benefit
+    attributes:
+      label: Why would this help?
+    validations:
+      required: true
